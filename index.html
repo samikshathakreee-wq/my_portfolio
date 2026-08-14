@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samiksha Thakare — Portfolio</title>
+<meta name="description" content="Portfolio of Samiksha Thakare, Electrical Engineering student — embedded systems, biomedical tech, Arduino projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Petit+Formal+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5EADD;
+    --cream-2:#EFDFCB;
+    --maroon-deep:#3A121F;
+    --maroon-mid:#551C2C;
+    --gold:#B8895B;
+    --gold-light:#D9B98A;
+    --ink:#2B1712;
+    --muted:#8A7768;
+    --muted-light:#D8C3B4;
+    --maxw:1120px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:'Inter', sans-serif; line-height:1.65; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 30px; }
+  h1,h2,h3{ font-family:'Playfair Display', serif; margin:0; }
+  .script{ font-family:'Petit Formal Script', cursive; }
+  a{ color:inherit; }
+  .eyebrow{ font-size:11.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .sparkle{ color:var(--gold); }
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .divider{
+    display:flex; align-items:center; gap:14px; margin:18px 0;
+  }
+  .divider .line{ flex:1; height:1px; background:var(--gold-light); }
+
+  /* ===== HEADER BAR ===== */
+  .topbar{
+    max-width:var(--maxw); margin:0 auto; padding:26px 30px 0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .topbar .right{ text-align:right; font-size:11px; letter-spacing:0.12em; color:var(--muted); line-height:1.7; text-transform:uppercase; }
+
+  /* ===== HERO ===== */
+  .hero{ padding:20px 0 0; position:relative; }
+  .hero-grid{ display:grid; grid-template-columns:1.25fr 0.9fr; gap:20px; align-items:center; }
+  .hero h1{
+    font-size:clamp(70px, 11.5vw, 150px);
+    letter-spacing:0.01em;
+    line-height:0.9;
+    font-weight:600;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero h1 .sparkle{ font-size:0.35em; }
+  .hero-below{ padding-top:8px; }
+  .role-line{ font-size:14px; letter-spacing:0.2em; text-transform:uppercase; color:var(--maroon-mid); font-weight:600; margin:18px 0 20px; }
+  .hero-text{
+    border-left:2px solid var(--gold); padding-left:22px; max-width:400px;
+  }
+  .hero-text p{ font-size:15.5px; color:var(--ink); margin:0 0 20px; }
+  .sig{ font-size:34px; color:var(--maroon-mid); }
+  .loc-line{ font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:8px; }
+
+  .hero-visual{ position:relative; display:flex; justify-content:center; align-items:center; }
+  .hero-circle{
+    width:100%; aspect-ratio:1/1; max-width:400px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--maroon-mid), var(--maroon-deep));
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    box-shadow: 0 30px 60px -20px rgba(58,18,31,0.35);
+  }
+  .hero-circle svg{ width:64%; height:64%; }
+  .flourish{ position:absolute; opacity:0.5; }
+  .flourish.tl{ top:6%; left:-6%; width:70px; }
+  .flourish.br{ bottom:2%; right:-4%; width:90px; }
+
+  .hero-actions{ display:flex; gap:14px; margin-top:24px; flex-wrap:wrap; }
+  .btn{ font-size:13px; font-weight:600; padding:12px 22px; border-radius:2px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease, background .2s ease, color .2s ease; letter-spacing:0.04em; }
+  .btn-solid{ background:var(--maroon-deep); color:var(--cream); }
+  .btn-solid:hover{ transform:translateY(-2px); background:var(--maroon-mid); }
+  .btn-outline{ border:1px solid var(--maroon-deep); color:var(--maroon-deep); }
+  .btn-outline:hover{ transform:translateY(-2px); background:var(--maroon-deep); color:var(--cream); }
+
+  /* ===== FEATURED WORK (dark) ===== */
+  .dark-section{ background:var(--maroon-deep); color:var(--cream); padding:64px 0; margin-top:56px; }
+  .dark-section .eyebrow{ color:var(--gold-light); }
+  .dark-head{ text-align:center; margin-bottom:40px; }
+  .dark-head h2{ font-size:26px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream); font-weight:600; }
+  .dark-head .divider{ max-width:340px; margin:14px auto 0; }
+  .dark-head .divider .line{ background:rgba(217,185,138,0.35); }
+
+  .works-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .work-card{ text-align:center; }
+  .work-thumb{
+    aspect-ratio:4/5; border-radius:4px; overflow:hidden;
+    background:linear-gradient(150deg, var(--cream-2), var(--cream));
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(217,185,138,0.3);
+  }
+  .work-thumb.pending{ background:transparent; border-style:dashed; border-color:rgba(217,185,138,0.4); }
+  .work-thumb svg{ width:52%; height:52%; }
+  .work-meta{ margin-top:16px; }
+  .work-meta h3{ font-size:16px; font-weight:600; letter-spacing:0.02em; color:var(--cream); }
+  .work-meta p{ margin:5px 0 0; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); }
+
+  /* ===== WHAT I DO / MILESTONES ===== */
+  section.split-section{ padding:70px 0; }
+  .split-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+  .col-head{ text-align:center; margin-bottom:26px; }
+  .col-head h2{ font-size:15px; letter-spacing:0.18em; text-transform:uppercase; color:var(--maroon-mid); font-weight:600; }
+  .list-item{ display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--cream-2); }
+  .list-item .ic{
+    width:34px; height:34px; border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex:none; font-size:14px; color:var(--maroon-mid);
+  }
+  .list-item h3{ font-size:14.5px; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; }
+  .list-item p{ font-size:13px; color:var(--muted); margin:4px 0 0; }
+
+  /* ===== TOOLS STRIP ===== */
+  .tools-strip{ background:var(--cream-2); padding:36px 0; text-align:center; }
+  .tools-strip .eyebrow{ display:block; margin-bottom:22px; color:var(--maroon-mid); }
+  .tools-row{ display:flex; justify-content:center; gap:44px; flex-wrap:wrap; }
+  .tools-row span{ font-family:'Playfair Display', serif; font-size:19px; color:var(--maroon-deep); font-weight:600; letter-spacing:0.02em; }
+
+  /* ===== FOOTER (dark) ===== */
+  .foot-dark{ background:var(--maroon-deep); color:var(--cream); padding:56px 0 0; }
+  .foot-grid{ display:grid; grid-template-columns: 0.7fr 1fr 1fr; gap:36px; align-items:center; padding-bottom:44px; }
+  .foot-monogram{
+    width:130px; height:130px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px;
+    margin:0 auto;
+  }
+  .foot-monogram .letters{ font-family:'Playfair Display', serif; font-size:26px; color:var(--gold-light); }
+  .foot-monogram .script{ font-size:19px; color:var(--cream); }
+  .foot-connect-label{ font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); text-align:center; margin-top:10px; }
+
+  .foot-contact h3{ font-size:20px; color:var(--cream); font-weight:600; letter-spacing:0.01em; margin-bottom:20px; }
+  .foot-contact .row{ display:flex; align-items:center; gap:12px; padding:9px 0; font-size:13.5px; }
+  .foot-contact .row .ic{ color:var(--gold); font-size:14px; width:18px; text-align:center; }
+  .foot-contact a{ text-decoration:none; color:var(--cream); }
+  .foot-contact a:hover{ color:var(--gold-light); }
+
+  .foot-quote{ border-left:1px solid rgba(217,185,138,0.35); padding-left:28px; }
+  .foot-quote .mark{ font-family:'Playfair Display', serif; font-size:34px; color:var(--gold); line-height:0.4; }
+  .foot-quote p{ font-size:14.5px; font-style:italic; color:var(--muted-light); margin:14px 0 12px; max-width:320px; }
+  .foot-quote .who{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); }
+
+  .foot-bottom{ border-top:1px solid rgba(217,185,138,0.2); text-align:center; padding:20px 0; }
+  .foot-bottom span{ font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-light); }
+
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; }
+    .hero-circle{ max-width:260px; }
+    .works-grid{ grid-template-columns:1fr; }
+    .split-grid{ grid-template-columns:1fr; gap:34px; }
+    .foot-grid{ grid-template-columns:1fr; text-align:center; }
+    .foot-quote{ border-left:none; padding-left:0; margin:0 auto; }
+    .foot-contact .row{ justify-content:center; }
+  }
+
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="eyebrow">✧ Creative Portfolio</span>
+  <div class="right">Learning Systems<br>Building Circuits<br>Solving Problems</div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>P<span class="sparkle">✦</span>RTFOLIO</h1>
+      <div class="hero-below">
+        <div class="divider" style="max-width:520px;"><span class="line"></span><span class="sparkle">✧</span><span class="line"></span></div>
+        <div class="role-line">Electrical Engineering Student</div>
+        <div class="hero-text">
+          <p>I build systems that turn signal into motion — circuits, code, and curiosity, working together.</p>
+          <div class="sig script">Samiksha Thakare</div>
+          <div class="loc-line">Based in India</div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="mailto:samikshathakare707@gmail.com">Get in touch</a>
+          <a class="btn btn-outline" href="tel:+917887602115">+91 78876 02115</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <svg class="flourish tl" viewBox="0 0 100 100"><path d="M10,90 Q10,40 50,30 M50,30 Q40,10 20,15" fill="none" stroke="#B8895B" stroke-width="1.4"/><circle cx="20" cy="15" r="2.4" fill="#B8895B"/></svg>
+      <div class="hero-circle" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#D9B98A" stroke-width="1" opacity="0.4"/>
+          <path d="M60,60 L60,100 L100,100 L100,60 L140,60 L140,100 L120,100 L120,140 L140,140" fill="none" stroke="#D9B98A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="60" r="5" fill="#D9B98A"/>
+          <circle cx="140" cy="60" r="5" fill="#D9B98A"/>
+          <circle cx="140" cy="140" r="5" fill="#D9B98A"/>
+          <circle cx="100" cy="100" r="4" fill="#F5EADD"/>
+        </svg>
+      </div>
+      <svg class="flourish br" viewBox="0 0 120 100"><path d="M5,20 Q60,10 90,50 Q100,70 115,80" fill="none" stroke="#B8895B" stroke-width="1.4"/><circle cx="115" cy="80" r="2.4" fill="#B8895B"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED WORK ============ -->
+<section class="dark-section reveal">
+  <div class="wrap">
+    <div class="dark-head">
+      <span class="eyebrow">✧ Featured Work ✧</span>
+      <div class="divider"><span class="line"></span></div>
+    </div>
+
+    <div class="works-grid">
+      <div class="work-card">
+        <div class="work-thumb">
+          <svg viewBox="0 0 100 100"><path d="M30,80 Q20,50 35,35 Q45,20 60,25 Q75,30 72,48 Q70,60 55,62" fill="none" stroke="#551C2C" stroke-width="3" stroke-linecap="round"/><circle cx="55" cy="62" r="4" fill="#B8895B"/></svg>
+        </div>
+        <div class="work-meta"><h3>Prosthetic Limb Design</h3><p>Biomedical Hackathon</p></div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb">
+          <svg viewBox="0 0 100 100"><rect x="30" y="35" width="40" height="45" rx="3" fill="none" stroke="#551C2C" stroke-width="3"/><path d="M30,35 L38,20 L62,20 L70,35" fill="none" stroke="#551C2C" stroke-width="3"/><circle cx="50" cy="30" r="3" fill="#B8895B"/></svg>
+        </div>
+        <div class="work-meta"><h3>Smart Dustbin — Arduino</h3><p>Embedded Systems · Minor Project</p></div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb pending">
+          <svg viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" rx="4" fill="none" stroke="#D9B98A" stroke-width="2" stroke-dasharray="5 5"/><line x1="40" y1="50" x2="60" y2="50" stroke="#D9B98A" stroke-width="2"/><line x1="50" y1="40" x2="50" y2="60" stroke="#D9B98A" stroke-width="2"/></svg>
+        </div>
+        <div class="work-meta"><h3>Next Build</h3><p>In Planning</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I DO / MILESTONES ============ -->
+<section class="split-section reveal">
+  <div class="wrap split-grid">
+    <div>
+      <div class="col-head"><h2>What I Do</h2></div>
+      <div class="list-item">
+        <span class="ic">⚡</span>
+        <div><h3>Embedded Systems</h3><p>Building with Arduino — sensors, actuators, and the logic that connects them.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">{ }</span>
+        <div><h3>Programming</h3><p>Python for basics, C in active practice, C++ just getting started.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">♥</span>
+        <div><h3>Biomedical Tech</h3><p>Interested in engineering that works directly with the human body.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">✎</span>
+        <div><h3>Communication</h3><p>Learning to explain technical work clearly, in writing and out loud.</p></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-head"><h2>Milestones</h2></div>
+      <div class="list-item">
+        <span class="ic">◆</span>
+        <div><h3>Biomedical Hackathon</h3><p>Participated in a hackathon on prosthetic limb design.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">◆</span>
+        <div><h3>Arduino Minor Project</h3><p>Building a smart dustbin — currently in progress.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">◆</span>
+        <div><h3>Core Languages</h3><p>Python foundation built; C in daily practice.</p></div>
+      </div>
+      <div class="list-item">
+        <span class="ic">◆</span>
+        <div><h3>Communication Skills</h3><p>Actively developing — writing, speaking, presenting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS STRIP ============ -->
+<section class="tools-strip reveal">
+  <div class="wrap">
+    <span class="eyebrow">Built With</span>
+    <div class="tools-row">
+      <span>Python</span><span>C</span><span>C++</span><span>Arduino</span><span>VS Code</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot-dark" id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-monogram">
+        <div class="letters">S · T</div>
+        <div class="script" style="font-size:15px;">hello</div>
+      </div>
+      <div class="foot-connect-label">Let's Connect</div>
+    </div>
+
+    <div class="foot-contact">
+      <h3>Let's Build Something Extraordinary</h3>
+      <div class="row"><span class="ic">✉</span> <a href="mailto:samikshathakare707@gmail.com">samikshathakare707@gmail.com</a></div>
+      <div class="row"><span class="ic">☎</span> <a href="tel:+917887602115">+91 78876 02115</a></div>
+      <div class="row"><span class="ic">◍</span> India</div>
+    </div>
+
+    <div class="foot-quote">
+      <div class="mark">"</div>
+      <p>A circuit only means something once it moves something real.</p>
+      <div class="who">— Samiksha Thakare</div>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <span>✧ Curiosity. Circuits. Purpose. ✧</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
